@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Hero from "@/components/Hero";
-import { portfolioProjects } from "@/lib/data";
+import { portfolioProjects, rateCardData } from "@/lib/data";
 import {
   User,
   Briefcase,
@@ -9,6 +9,7 @@ import {
   Send,
   ArrowRight,
   ExternalLink,
+  FileDown,
 } from "lucide-react";
 
 export default function Home() {
@@ -198,6 +199,43 @@ export default function Home() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Media Kit & Rate Card Access Banner */}
+      <section className="py-10 sm:py-14 bg-[#faf8ff] border-t-3 sm:border-t-3.5 border-black">
+        <div className="max-w-7xl mx-auto px-4 md:px-6">
+          <div className="bg-white border-2.5 sm:border-3 border-black rounded-2xl p-5 sm:p-8 shadow-[3.5px_3.5px_0px_0px_rgba(0,0,0,1)] sm:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8">
+            <div className="space-y-2.5 max-w-2xl">
+              <span className="inline-block px-3 py-1 bg-[#a3e635] text-black border-2 border-black rounded-lg font-mono font-black text-[11px] sm:text-xs uppercase tracking-wider shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                Content Creator Makassar
+              </span>
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-black tracking-tight">
+                Butuh Rate Card &amp; Media Kit {rateCardData.year}?
+              </h2>
+              <p className="text-xs sm:text-sm md:text-base font-medium text-neutral-800 leading-relaxed">
+                {rateCardData.metrics[0].value} followers lokal Makassar, {rateCardData.metrics[3].value} top viral Reels views. Cek tarif IG Reels, Story, UGC, paket bundling, dan kalkulator estimasi kolaborasi brand.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <Link
+                href="/rate-card"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#ffdb58] hover:bg-[#ffc72c] text-black font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all whitespace-nowrap"
+              >
+                <span>Buka Rate Card</span>
+                <ArrowRight size={15} className="stroke-[2.5]" />
+              </Link>
+              <a
+                href={rateCardData.pdfUrl}
+                download={rateCardData.pdfFileName}
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-[#fffbeb] text-black font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all whitespace-nowrap"
+              >
+                <FileDown size={15} className="stroke-[2.5]" />
+                <span>Unduh PDF</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

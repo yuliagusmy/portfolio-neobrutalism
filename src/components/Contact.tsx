@@ -1,7 +1,8 @@
 
 "use client";
 import React, { useState } from "react";
-import { personalInfo, socialLinks } from "@/lib/data";
+import Link from "next/link";
+import { personalInfo, socialLinks, rateCardData } from "@/lib/data";
 import confetti from "canvas-confetti";
 import {
   Mail,
@@ -11,6 +12,8 @@ import {
   Copy,
   Check,
   Sparkles,
+  FileText,
+  ArrowRight,
 } from "lucide-react";
 import {
   InstagramIcon,
@@ -18,6 +21,7 @@ import {
   WhatsAppIcon,
   XIcon,
   TikTokIcon,
+  ThreadsIcon,
   FacebookIcon,
 } from "./icons";
 
@@ -27,6 +31,7 @@ const iconMap: Record<string, React.ReactNode> = {
   whatsapp: <WhatsAppIcon size={20} />,
   x: <XIcon size={20} />,
   tiktok: <TikTokIcon size={20} />,
+  threads: <ThreadsIcon size={20} />,
   facebook: <FacebookIcon size={20} />,
 };
 
@@ -147,6 +152,27 @@ export default function Contact() {
                     <p className="text-xs sm:text-sm font-black text-black">{personalInfo.phone}</p>
                   </div>
                 </a>
+
+                {/* Rate Card Content Creator */}
+                <Link
+                  href="/rate-card"
+                  className="min-h-[44px] p-3.5 sm:p-4 bg-[#ffdb58] border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] flex items-center justify-between gap-3 hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-0.5 active:translate-y-0.5 transition-all"
+                >
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div className="p-2 bg-white border-2 border-black rounded-lg shrink-0">
+                      <FileText size={18} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-black uppercase text-neutral-800">
+                        Rate Card Content Creator
+                      </p>
+                      <p className="text-xs sm:text-sm font-black text-black truncate">
+                        Lihat Media Kit {rateCardData.year} &amp; Estimasi Paket
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight size={16} className="stroke-[2.5] shrink-0 text-black" />
+                </Link>
               </div>
 
               {/* Social Channels */}

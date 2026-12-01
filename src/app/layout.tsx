@@ -19,6 +19,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portofolio-yuliagus.vercel.app"),
   title: "Yuliagus M. Yunus | Portfolio",
   description:
     "Portfolio Yuliagus M. Yunus - Front-End Web Developer, Social Media Designer, dan Typography Enthusiast dari Makassar.",
@@ -30,6 +31,28 @@ export const metadata: Metadata = {
     "Designer",
     "Makassar",
   ],
+  openGraph: {
+    title: "Yuliagus M. Yunus | Portfolio",
+    description:
+      "Portfolio Yuliagus M. Yunus - Front-End Web Developer, Content Creator, dan Social Media Designer dari Makassar.",
+    type: "website",
+    locale: "id_ID",
+    images: [
+      {
+        url: "/images/profile-black.jpg",
+        width: 1200,
+        height: 1500,
+        alt: "Yuliagus M. Yunus",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Yuliagus M. Yunus | Portfolio",
+    description:
+      "Portfolio Yuliagus M. Yunus - Front-End Web Developer, Content Creator, dan Social Media Designer dari Makassar.",
+    images: ["/images/profile-black.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

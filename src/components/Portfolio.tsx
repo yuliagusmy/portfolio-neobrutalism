@@ -18,6 +18,7 @@ import {
   Presentation,
 } from "lucide-react";
 import ProjectCard from "./portfolio/ProjectCard";
+import CreatorReelsShowcase from "./portfolio/CreatorReelsShowcase";
 import SocialFeedGrid from "./portfolio/SocialFeedGrid";
 import TypographyGallery from "./portfolio/TypographyGallery";
 import ImageLightboxModal from "./portfolio/ImageLightboxModal";
@@ -148,6 +149,9 @@ export default function Portfolio() {
             ))}
           </div>
         )}
+
+        {/* Verified Creator Reels & KOL Highlights */}
+        {(filter === "all" || filter === "creative") && <CreatorReelsShowcase />}
 
         {/* Social Media Feed Instagram Showcase (DBB Series) */}
         {(filter === "all" || filter === "design") && (

@@ -11,6 +11,7 @@ import {
   WhatsAppIcon,
   XIcon,
   TikTokIcon,
+  ThreadsIcon,
   FacebookIcon,
 } from "./icons";
 
@@ -20,6 +21,7 @@ const iconMap: Record<string, React.ReactNode> = {
   whatsapp: <WhatsAppIcon size={18} />,
   x: <XIcon size={18} />,
   tiktok: <TikTokIcon size={18} />,
+  threads: <ThreadsIcon size={18} />,
   facebook: <FacebookIcon size={18} />,
 };
 

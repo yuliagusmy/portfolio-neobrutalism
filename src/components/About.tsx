@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { personalInfo, education, organizations } from "@/lib/data";
+import {
+  personalInfo,
+  education,
+  organizations,
+  skillGroups,
+  portfolioProjects,
+} from "@/lib/data";
 import {
   GraduationCap,
   Users,
@@ -16,19 +22,10 @@ import {
 
 export default function About() {
   const [activeEduTab, setActiveEduTab] = useState(0);
-
-  const skills = [
-    { name: "HTML5 & CSS3", category: "frontend", color: "bg-[#ff90e8]" },
-    { name: "TailwindCSS", category: "frontend", color: "bg-[#88aaee]" },
-    { name: "JavaScript (ES6+)", category: "frontend", color: "bg-[#ffdb58]" },
-    { name: "TypeScript", category: "frontend", color: "bg-[#bc95d4]" },
-    { name: "React.js & Next.js", category: "frontend", color: "bg-[#a3e635]" },
-    { name: "Python (AI/ML Basics)", category: "tools", color: "bg-[#ffdb58]" },
-    { name: "Canva & Graphic Design", category: "design", color: "bg-[#ff90e8]" },
-    { name: "Adobe Photoshop", category: "design", color: "bg-[#88aaee]" },
-    { name: "Typography & Layout", category: "design", color: "bg-[#bc95d4]" },
-    { name: "Git & GitHub", category: "tools", color: "bg-[#a3e635]" },
-  ];
+  const totalSkills = skillGroups.reduce((acc, g) => acc + g.items.length, 0);
+  const webProjectCount = portfolioProjects.filter(
+    (p) => p.category === "website"
+  ).length;
 
   return (
     <section id="about" className="py-14 sm:py-20 relative bg-[#faf8ff] border-y-3.5 border-black">
@@ -88,9 +85,9 @@ export default function About() {
                 </span>
                 <div>
                   <h3 className="text-lg sm:text-xl md:text-2xl font-black text-black">
-                    Bio & Cerita Saya
+                    Bio &amp; Cerita Saya
                   </h3>
-                  <p className="text-[11px] sm:text-xs font-bold text-neutral-600">Front-End Developer & Desainer Visual</p>
+                  <p className="text-[11px] sm:text-xs font-bold text-neutral-600">{personalInfo.title}</p>
                 </div>
               </div>
 
@@ -129,7 +126,7 @@ export default function About() {
               {/* 4 Real Metric Cards (Authentic Data) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-4">
                 <div className="p-2.5 sm:p-3 bg-[#ffdb58] border-2.5 border-black rounded-xl text-center shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:scale-102 transition-transform">
-                  <span className="font-black text-2xl sm:text-3xl text-black block leading-none">5+</span>
+                  <span className="font-black text-2xl sm:text-3xl text-black block leading-none">{webProjectCount}+</span>
                   <span className="font-extrabold text-[10px] sm:text-xs uppercase tracking-wider text-black block mt-1">Proyek Web</span>
                 </div>
                 <div className="p-2.5 sm:p-3 bg-[#a3e635] border-2.5 border-black rounded-xl text-center shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:scale-102 transition-transform">
@@ -165,106 +162,38 @@ export default function About() {
                   </h3>
                 </div>
                 <span className="font-mono text-xs font-black bg-white px-2.5 py-1 border-2 border-black rounded-lg shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
-                  {skills.length} Tools
+                  {totalSkills} Tools
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* 1. Frontend Core */}
-                <div className="p-5 bg-[#88aaee] border-3 border-black rounded-2xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-3 pb-2 border-b-2 border-black">
-                      <span className="p-1.5 bg-white border-2 border-black rounded-lg font-mono text-xs font-black">
-                        &lt;/&gt;
-                      </span>
-                      <h4 className="font-black text-sm uppercase tracking-wide text-black">
-                        Frontend Core
-                      </h4>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {["React.js", "Next.js 15", "TypeScript", "TailwindCSS", "JavaScript (ES6+)", "HTML5 & CSS3"].map((item) => (
-                        <span
-                          key={item}
-                          className="px-2.5 py-1 bg-white text-black font-extrabold text-xs border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-105 transition-transform"
-                        >
-                          {item}
+                {skillGroups.map((group) => (
+                  <div
+                    key={group.title}
+                    className={`p-5 ${group.color} border-3 border-black rounded-2xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between`}
+                  >
+                    <div>
+                      <div className="flex items-center gap-2 mb-3 pb-2 border-b-2 border-black">
+                        <span className="p-1.5 bg-white border-2 border-black rounded-lg font-mono text-xs font-black">
+                          {group.tag}
                         </span>
-                      ))}
+                        <h4 className="font-black text-sm uppercase tracking-wide text-black">
+                          {group.title}
+                        </h4>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {group.items.map((item) => (
+                          <span
+                            key={item}
+                            className="px-2.5 py-1 bg-white text-black font-extrabold text-xs border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-105 transition-transform"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-
-                {/* 2. Visual & Design */}
-                <div className="p-5 bg-[#ffdb58] border-3 border-black rounded-2xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-3 pb-2 border-b-2 border-black">
-                      <span className="p-1.5 bg-white border-2 border-black rounded-lg font-mono text-xs font-black">
-                        🎨
-                      </span>
-                      <h4 className="font-black text-sm uppercase tracking-wide text-black">
-                        Visual & Design
-                      </h4>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {["Canva", "Adobe Photoshop", "Typography & Layout", "Social Media Design"].map((item) => (
-                        <span
-                          key={item}
-                          className="px-2.5 py-1 bg-white text-black font-extrabold text-xs border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-105 transition-transform"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3. Tools & Workflow */}
-                <div className="p-5 bg-[#a3e635] border-3 border-black rounded-2xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-3 pb-2 border-b-2 border-black">
-                      <span className="p-1.5 bg-white border-2 border-black rounded-lg font-mono text-xs font-black">
-                        🛠️
-                      </span>
-                      <h4 className="font-black text-sm uppercase tracking-wide text-black">
-                        Tools & Workflow
-                      </h4>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {["Git & GitHub", "VS Code", "Figma", "Vercel"].map((item) => (
-                        <span
-                          key={item}
-                          className="px-2.5 py-1 bg-white text-black font-extrabold text-xs border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-105 transition-transform"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 4. AI & Tech Exploration */}
-                <div className="p-5 bg-[#ff90e8] border-3 border-black rounded-2xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-3 pb-2 border-b-2 border-black">
-                      <span className="p-1.5 bg-white border-2 border-black rounded-lg font-mono text-xs font-black">
-                        ⚡
-                      </span>
-                      <h4 className="font-black text-sm uppercase tracking-wide text-black">
-                        Tech Exploration
-                      </h4>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {["Python (AI/ML Basics)", "Responsive Layout", "Prompt Engineering"].map((item) => (
-                        <span
-                          key={item}
-                          className="px-2.5 py-1 bg-white text-black font-extrabold text-xs border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:scale-105 transition-transform"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>

@@ -10,6 +10,7 @@ import {
   WhatsAppIcon,
   XIcon,
   TikTokIcon,
+  ThreadsIcon,
   FacebookIcon,
 } from "./icons";
 
@@ -19,6 +20,7 @@ const iconMap: Record<string, React.ReactNode> = {
   whatsapp: <WhatsAppIcon size={18} />,
   x: <XIcon size={18} />,
   tiktok: <TikTokIcon size={18} />,
+  threads: <ThreadsIcon size={18} />,
   facebook: <FacebookIcon size={18} />,
 };
 
@@ -75,8 +77,8 @@ export default function Footer() {
           </div>
 
           {/* Socials & Back To Top */}
-          <div className="md:col-span-3 flex items-center justify-start md:justify-end gap-2.5">
-            {socialLinks.slice(0, 4).map((social) => (
+          <div className="md:col-span-3 flex flex-wrap items-center justify-start md:justify-end gap-2">
+            {socialLinks.map((social) => (
               <a
                 key={social.name}
                 href={social.url}

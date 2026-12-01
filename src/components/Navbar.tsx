@@ -44,7 +44,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="pointer-events-auto hidden md:flex items-center gap-1.5 lg:gap-2">
+        <nav className="pointer-events-auto hidden md:flex items-center gap-1 lg:gap-1.5">
           {navLinks.map((link) => {
             const isActive =
               link.href === "/"
@@ -54,7 +54,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`px-3 py-1.5 font-bold text-sm rounded-xl border-2 transition-all ${
+                className={`px-2.5 lg:px-3 py-1.5 font-bold text-xs lg:text-sm whitespace-nowrap rounded-xl border-2 transition-all ${
                   isActive
                     ? "bg-[#bc95d4] text-black border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] translate-x-[-1px] translate-y-[-1px]"
                     : "border-transparent text-neutral-800 hover:border-black hover:bg-[#ffdb58] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
@@ -67,12 +67,12 @@ export default function Navbar() {
         </nav>
 
         {/* Action Button on Desktop */}
-        <div className="pointer-events-auto hidden md:flex items-center gap-2 sm:gap-2.5">
+        <div className="pointer-events-auto hidden md:flex items-center gap-2 sm:gap-2.5 shrink-0">
           <a
             href={personalInfo.cvLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 font-black text-xs md:text-sm uppercase tracking-wider bg-[#a388ee] hover:bg-[#88aaee] text-black border-2 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
+            className="inline-flex items-center gap-1.5 px-3 lg:px-3.5 py-1.5 font-black text-xs lg:text-sm uppercase tracking-wider whitespace-nowrap bg-[#a388ee] hover:bg-[#88aaee] text-black border-2 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
           >
             <FileDown size={16} className="stroke-[2.5]" />
             <span>Download CV</span>
