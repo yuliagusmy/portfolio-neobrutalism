@@ -11,9 +11,7 @@ import RateCardFloatingCart from "./RateCardFloatingCart";
 const allServices = [...rateCardData.singleServices, ...rateCardData.bundles];
 
 export default function RateCardClient() {
-  const [selectedItemId, setSelectedItemId] = useState<string | null>(
-    "paket-lengkap"
-  );
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
 
   const selectedItem =
@@ -32,6 +30,11 @@ export default function RateCardClient() {
   const grandTotal = basePrice + addonsTotal;
 
   const handleSelectItem = (id: string) => {
+    if (selectedItemId === id) {
+      setSelectedItemId(null);
+      setSelectedAddonIds([]);
+      return;
+    }
     const nextItem = allServices.find((item) => item.id === id);
     setSelectedItemId(id);
     if (nextItem?.includesPinReels) {
@@ -89,6 +92,7 @@ export default function RateCardClient() {
         activeAddonsCount={activeAddons.length}
         grandTotal={grandTotal}
         onJumpToSummary={handleJumpToSummary}
+        onReset={handleReset}
       />
     </div>
   );

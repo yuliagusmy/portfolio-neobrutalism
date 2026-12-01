@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { type RateCardService } from "@/lib/data";
 import { formatRupiah } from "@/lib/utils";
-import { ArrowDown, ShoppingBag } from "lucide-react";
+import { ArrowDown, ShoppingBag, X } from "lucide-react";
 
 interface RateCardFloatingCartProps {
   selectedItem: RateCardService | null;
   activeAddonsCount: number;
   grandTotal: number;
   onJumpToSummary: () => void;
+  onReset: () => void;
 }
 
 export default function RateCardFloatingCart({
@@ -18,6 +19,7 @@ export default function RateCardFloatingCart({
   activeAddonsCount,
   grandTotal,
   onJumpToSummary,
+  onReset,
 }: RateCardFloatingCartProps) {
   const [mounted, setMounted] = useState(false);
   const [summaryInView, setSummaryInView] = useState(false);
@@ -64,14 +66,26 @@ export default function RateCardFloatingCart({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onJumpToSummary}
-          className="min-h-[44px] px-3.5 py-2 bg-[#a3e635] hover:bg-[#86efac] text-black font-black text-xs uppercase tracking-wider border-2 border-black rounded-xl shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all shrink-0 inline-flex items-center gap-1 cursor-pointer"
-        >
-          <span>Estimasi</span>
-          <ArrowDown size={14} className="stroke-[2.8]" />
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={onJumpToSummary}
+            className="min-h-[44px] px-3.5 py-2 bg-[#a3e635] hover:bg-[#86efac] text-black font-black text-xs uppercase tracking-wider border-2 border-black rounded-xl shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all inline-flex items-center gap-1 cursor-pointer"
+          >
+            <span>Estimasi</span>
+            <ArrowDown size={14} className="stroke-[2.8]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onReset}
+            aria-label="Kosongkan keranjang"
+            title="Kosongkan pilihan"
+            className="min-w-[40px] min-h-[44px] w-10 h-11 bg-white hover:bg-[#ff6b6b] text-black border-2 border-black rounded-xl shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all flex items-center justify-center shrink-0 cursor-pointer"
+          >
+            <X size={16} className="stroke-[2.8]" />
+          </button>
+        </div>
       </div>
     </div>,
     document.body
