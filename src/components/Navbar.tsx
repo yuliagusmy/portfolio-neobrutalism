@@ -4,11 +4,13 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { personalInfo, navLinks } from "@/lib/data";
-import { FileDown } from "lucide-react";
+import { FileDown, FileText } from "lucide-react";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const isRateCardActive =
+    pathname === "/rate-card" || pathname.startsWith("/rate-card/");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,10 +24,22 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 p-2.5 sm:p-3 md:p-5 transition-all pointer-events-none">
       <div
-        className={`max-w-7xl mx-auto flex items-center justify-end md:justify-between transition-all md:px-6 md:py-3.5 md:bg-white md:border-3 md:border-black md:rounded-2xl md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] ${
+        className={`max-w-7xl mx-auto flex items-center justify-between transition-all md:px-6 md:py-3.5 md:bg-white md:border-3 md:border-black md:rounded-2xl md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] ${
           scrolled ? "md:bg-white/95 md:backdrop-blur-md md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]" : ""
         }`}
       >
+        {/* Mobile-only Quick Access Pill for Rate Card */}
+        <Link
+          href="/rate-card"
+          aria-current={isRateCardActive ? "page" : undefined}
+          className={`pointer-events-auto md:hidden min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 font-black text-xs sm:text-sm uppercase tracking-wider text-black border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all ${
+            isRateCardActive ? "bg-[#a3e635]" : "bg-[#ffdb58]"
+          }`}
+        >
+          <FileText size={15} className="stroke-[2.5] shrink-0" />
+          <span>Rate Card</span>
+        </Link>
+
         {/* Brand Logo: Floating pill on mobile, inline brand on desktop */}
         <Link
           href="/"

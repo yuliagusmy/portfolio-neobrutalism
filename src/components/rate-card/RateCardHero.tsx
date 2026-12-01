@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { creatorHighlights, personalInfo, rateCardData } from "@/lib/data";
-import { Calculator, ExternalLink, FileDown, MapPin } from "lucide-react";
+import { Calculator, ExternalLink, FileText, MapPin } from "lucide-react";
 import { InstagramIcon, TikTokIcon } from "@/components/icons";
 
 export default function RateCardHero() {
@@ -13,7 +14,7 @@ export default function RateCardHero() {
     )
     .slice(0, 6);
   return (
-    <section className="relative pt-14 pb-8 sm:pt-12 sm:pb-14 md:pt-8 md:pb-16 bg-neo-dots overflow-hidden">
+    <section className="relative pt-16 pb-8 sm:pt-16 sm:pb-14 md:pt-8 md:pb-16 bg-neo-dots overflow-hidden">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 space-y-6 sm:space-y-10">
         {/* Top Media Kit Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
@@ -87,14 +88,13 @@ export default function RateCardHero() {
                 <span>Hitung &amp; Pesan Paket</span>
               </a>
 
-              <a
-                href={rateCardData.pdfUrl}
-                download={rateCardData.pdfFileName}
+              <Link
+                href="/rate-card/print"
                 className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 bg-white hover:bg-[#fffbeb] text-black font-black text-xs sm:text-sm uppercase tracking-wider border-2 sm:border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_#000] active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 transition-all"
               >
-                <FileDown size={16} className="stroke-[2.5] shrink-0" />
-                <span>Unduh PDF</span>
-              </a>
+                <FileText size={16} className="stroke-[2.5] shrink-0" />
+                <span>Lihat PDF</span>
+              </Link>
 
               <a
                 href={rateCardData.instagramUrl}

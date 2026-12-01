@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import confetti from "canvas-confetti";
 import {
   rateCardData,
@@ -8,7 +9,7 @@ import {
   type RateCardService,
 } from "@/lib/data";
 import { formatRupiah } from "@/lib/utils";
-import { Check, Copy, FileDown, RotateCcw } from "lucide-react";
+import { Check, Copy, FileText, RotateCcw } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 
 interface RateCardEstimatorProps {
@@ -205,7 +206,7 @@ export default function RateCardEstimator({
           </div>
 
           {/* Right: Summary & Booking Card */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <div id="estimator-summary" className="lg:col-span-5 lg:sticky lg:top-28 scroll-mt-24">
             <div className="bg-[#fffbeb] border-2 sm:border-3 border-black rounded-2xl p-4 sm:p-6 shadow-[3.5px_3.5px_0px_0px_#000] sm:shadow-[6px_6px_0px_0px_#000] space-y-4">
               <div className="flex items-center justify-between gap-2 pb-3 border-b-2 border-black">
                 <div>
@@ -316,14 +317,13 @@ export default function RateCardEstimator({
                     <InstagramIcon size={15} className="shrink-0" />
                     <span>DM Instagram</span>
                   </a>
-                  <a
-                    href={rateCardData.pdfUrl}
-                    download={rateCardData.pdfFileName}
+                  <Link
+                    href="/rate-card/print"
                     className="min-h-[44px] px-3 py-2 bg-white hover:bg-[#ffdb58] text-black font-black text-xs uppercase tracking-wider border-2 border-black rounded-xl shadow-[2px_2px_0px_0px_#000] active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all inline-flex items-center justify-center gap-1.5"
                   >
-                    <FileDown size={15} className="stroke-[2.5] shrink-0" />
-                    <span>Unduh PDF</span>
-                  </a>
+                    <FileText size={15} className="stroke-[2.5] shrink-0" />
+                    <span>Lihat PDF</span>
+                  </Link>
                 </div>
               </div>
             </div>

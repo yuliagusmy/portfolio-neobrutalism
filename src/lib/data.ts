@@ -262,9 +262,9 @@ export const creatorHighlights: CreatorHighlight[] = [
   {
     title: "Viral Collab Reel (Jam 4 Subuh)",
     brand: "Collab @antohud_",
-    metric: "2.7M+ Views / 79.3K+ Likes",
+    metric: "2.8M+ Views / 171K+ Likes",
     summary:
-      "Konten organik kolaborasi yang viral menembus jutaan penayangan dan lebih dari 1.500 komentar.",
+      "Konten organik kolaborasi yang viral menembus 2,8 juta penayangan, 171K+ likes, 3K+ komentar, dan 8,4K+ shares.",
     url: "https://www.instagram.com/reel/Df0fTz-zcCy/",
     category: "Viral Outlier",
   },
@@ -768,7 +768,7 @@ export const rateCardData = {
     { value: "3.320+", label: "Followers Lokal Makassar" },
     { value: "6.9K+", label: "Median Views / Reels", note: ">200% Rasio Views" },
     { value: "125K+", label: "Views Review Lokal Makassar" },
-    { value: "2.7M+", label: "Top Viral Reels Views" },
+    { value: "2.8M+", label: "Top Viral Reels Views", note: "171K+ Likes & 8.4K+ Shares" },
   ] as RateCardMetric[],
   pastCollaborations: [
     "Nakamura Seitai Therapy",

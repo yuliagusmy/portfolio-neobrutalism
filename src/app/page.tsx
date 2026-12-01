@@ -9,7 +9,7 @@ import {
   Send,
   ArrowRight,
   ExternalLink,
-  FileDown,
+  FileText,
 } from "lucide-react";
 
 export default function Home() {
@@ -227,14 +227,13 @@ export default function Home() {
                 <span>Buka Rate Card</span>
                 <ArrowRight size={15} className="stroke-[2.5]" />
               </Link>
-              <a
-                href={rateCardData.pdfUrl}
-                download={rateCardData.pdfFileName}
+              <Link
+                href="/rate-card/print"
                 className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-[#fffbeb] text-black font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all whitespace-nowrap"
               >
-                <FileDown size={15} className="stroke-[2.5]" />
-                <span>Unduh PDF</span>
-              </a>
+                <FileText size={15} className="stroke-[2.5]" />
+                <span>Lihat PDF</span>
+              </Link>
             </div>
           </div>
         </div>
