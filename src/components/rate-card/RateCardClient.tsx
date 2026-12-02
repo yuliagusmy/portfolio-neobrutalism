@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { rateCardData } from "@/lib/data";
+import { useSound } from "@/components/ui/SoundProvider";
 import RateCardHero from "./RateCardHero";
 import RateCardPricing from "./RateCardPricing";
 import RateCardEstimator from "./RateCardEstimator";
@@ -11,6 +12,7 @@ import RateCardFloatingCart from "./RateCardFloatingCart";
 const allServices = [...rateCardData.singleServices, ...rateCardData.bundles];
 
 export default function RateCardClient() {
+  const { playPop } = useSound();
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [selectedAddonIds, setSelectedAddonIds] = useState<string[]>([]);
 
@@ -30,6 +32,7 @@ export default function RateCardClient() {
   const grandTotal = basePrice + addonsTotal;
 
   const handleSelectItem = (id: string) => {
+    playPop();
     if (selectedItemId === id) {
       setSelectedItemId(null);
       setSelectedAddonIds([]);
@@ -44,6 +47,7 @@ export default function RateCardClient() {
 
   const handleToggleAddon = (addonId: string) => {
     if (addonId === "pin-reels" && selectedItem?.includesPinReels) return;
+    playPop();
     setSelectedAddonIds((prev) =>
       prev.includes(addonId)
         ? prev.filter((id) => id !== addonId)

@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { creatorHighlights } from "@/lib/data";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
 export default function CreatorReelsShowcase() {
   return (
     <div className="mb-16">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <ScrollReveal>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
         <div>
           <span className="inline-block px-3 py-1 bg-[#a3e635] text-black border-2 border-black rounded-lg font-mono font-black text-[11px] sm:text-xs uppercase tracking-wider shadow-[2px_2px_0px_0px_#000] mb-2">
             Bukti Konten &amp; KOL Makassar
@@ -24,14 +26,17 @@ export default function CreatorReelsShowcase() {
           <span>Lihat Rate Card</span>
           <ArrowRight size={15} className="stroke-[2.5]" />
         </Link>
-      </div>
+        </div>
+      </ScrollReveal>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        {creatorHighlights.map((item) => (
-          <div
+        {creatorHighlights.map((item, idx) => (
+          <ScrollReveal
             key={item.title}
-            className="bg-white border-2 sm:border-3 border-black rounded-2xl p-4 sm:p-5 shadow-[3px_3px_0px_0px_#000] sm:shadow-[4px_4px_0px_0px_#000] flex flex-col justify-between min-w-0"
+            delay={Math.min(idx * 50, 180)}
+            className="h-full"
           >
+            <div className="h-full bg-white border-2 sm:border-3 border-black rounded-2xl p-4 sm:p-5 shadow-[3px_3px_0px_0px_#000] sm:shadow-[4px_4px_0px_0px_#000] flex flex-col justify-between min-w-0">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="px-2 py-0.5 bg-[#e0d1ff] text-black border border-black rounded font-mono text-[10px] font-black uppercase">
@@ -66,7 +71,8 @@ export default function CreatorReelsShowcase() {
               </span>
               <ExternalLink size={14} className="stroke-[2.5]" />
             </a>
-          </div>
+            </div>
+          </ScrollReveal>
         ))}
       </div>
     </div>

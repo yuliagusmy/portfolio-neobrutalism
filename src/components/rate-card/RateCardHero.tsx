@@ -1,10 +1,24 @@
+"use client";
+
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { creatorHighlights, personalInfo, rateCardData } from "@/lib/data";
-import { Calculator, ExternalLink, FileText, MapPin } from "lucide-react";
+import {
+  Calculator,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  FileText,
+  MapPin,
+} from "lucide-react";
 import { InstagramIcon, TikTokIcon } from "@/components/icons";
+import AnimatedCounter from "@/components/ui/AnimatedCounter";
+import MarkerHighlight from "@/components/ui/MarkerHighlight";
 
 export default function RateCardHero() {
+  const proofRailRef = useRef<HTMLDivElement>(null);
+
   const verifiedReels = creatorHighlights
     .filter(
       (item) =>
@@ -13,6 +27,13 @@ export default function RateCardHero() {
         item.url.includes("/p/")
     )
     .slice(0, 6);
+
+  const scrollProofRail = (direction: "left" | "right") => {
+    proofRailRef.current?.scrollBy({
+      left: direction === "left" ? -280 : 280,
+      behavior: "smooth",
+    });
+  };
   return (
     <section className="relative pt-16 pb-8 sm:pt-16 sm:pb-14 md:pt-8 md:pb-16 bg-neo-dots overflow-hidden">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 space-y-6 sm:space-y-10">
@@ -57,7 +78,9 @@ export default function RateCardHero() {
 
             <div>
               <h1 className="text-[clamp(1.9rem,7.5vw,3.4rem)] font-black text-black leading-[1.08] tracking-tight">
-                {rateCardData.creatorName}
+                <MarkerHighlight color="#ffdb58">
+                  {rateCardData.creatorName}
+                </MarkerHighlight>
               </h1>
               <p className="mt-1.5 text-sm sm:text-base md:text-lg font-bold text-neutral-800">
                 {rateCardData.creatorRole}
@@ -133,7 +156,7 @@ export default function RateCardHero() {
                 }`}
               >
                 <p className="font-mono text-2xl sm:text-3xl md:text-4xl font-black text-black tracking-tight">
-                  {metric.value}
+                  <AnimatedCounter value={metric.value} />
                 </p>
                 <p className="mt-1 text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
                   {metric.label}
@@ -167,7 +190,7 @@ export default function RateCardHero() {
         </div>
 
         {/* Past Collaborations & Verified Reel Proofs */}
-        <div className="bg-white border-2 sm:border-3 border-black rounded-xl sm:rounded-2xl p-3.5 sm:p-5 shadow-[2.5px_2.5px_0px_0px_#000] sm:shadow-[4px_4px_0px_0px_#000] space-y-4">
+        <div className="bg-white border-2 sm:border-3 border-black rounded-xl sm:rounded-2xl p-3.5 sm:p-5 shadow-[2.5px_2.5px_0px_0px_#000] sm:shadow-[4px_4px_0px_0px_#000] space-y-4 min-w-0">
           <div>
             <p className="font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider text-black mb-2.5 sm:mb-3">
               Kolaborasi Terdahulu
@@ -184,30 +207,92 @@ export default function RateCardHero() {
             </div>
           </div>
 
-          <div className="pt-3 border-t-2 border-dashed border-neutral-300">
-            <p className="font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider text-black mb-2.5">
-              Bukti Konten &amp; Kolaborasi Terverifikasi
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              {verifiedReels.map((reel) => (
-                <a
-                  key={reel.url}
-                  href={reel.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] p-2.5 bg-[#faf8ff] hover:bg-[#a3e635] text-black border-2 border-black rounded-xl shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all flex items-center justify-between gap-2 min-w-0"
+          <div className="pt-3 border-t-2 border-dashed border-neutral-300 min-w-0">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <p className="font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider text-black">
+                Bukti Konten &amp; Kolaborasi Terverifikasi
+              </p>
+
+              <span className="md:hidden px-2 py-0.5 bg-[#fffbeb] border border-black rounded font-mono text-[10px] font-black text-black shrink-0">
+                Geser ke kanan
+              </span>
+
+              <div className="hidden md:flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => scrollProofRail("left")}
+                  aria-label="Geser bukti konten ke kiri"
+                  className="w-9 h-9 bg-white hover:bg-[#ffdb58] text-black border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all flex items-center justify-center cursor-pointer"
                 >
-                  <div className="min-w-0">
-                    <p className="font-mono text-[11px] font-black text-black truncate">
-                      {reel.metric}
-                    </p>
-                    <p className="text-xs font-bold text-neutral-800 truncate">
-                      {reel.brand}
-                    </p>
-                  </div>
-                  <ExternalLink size={14} className="stroke-[2.5] shrink-0" />
-                </a>
-              ))}
+                  <ChevronLeft size={16} className="stroke-[2.5]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollProofRail("right")}
+                  aria-label="Geser bukti konten ke kanan"
+                  className="w-9 h-9 bg-white hover:bg-[#ffdb58] text-black border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all flex items-center justify-center cursor-pointer"
+                >
+                  <ChevronRight size={16} className="stroke-[2.5]" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              ref={proofRailRef}
+              className="flex overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-3.5 pb-2 pt-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {verifiedReels.map((reel) => {
+                const isTikTok = reel.url.includes("tiktok.com");
+                return (
+                  <a
+                    key={reel.url}
+                    href={reel.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 w-[235px] sm:w-[250px] lg:w-[260px] snap-start bg-[#faf8ff] hover:bg-[#fffbeb] text-black border-2 border-black rounded-2xl p-3.5 shadow-[3px_3px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all flex flex-col justify-between gap-3"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <span className="px-2 py-0.5 bg-[#e0d1ff] text-black border border-black rounded-md font-mono text-[10px] font-black uppercase">
+                          {reel.category}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="w-7 h-7 bg-white border-2 border-black rounded-lg flex items-center justify-center shrink-0"
+                        >
+                          {isTikTok ? (
+                            <TikTokIcon size={13} />
+                          ) : (
+                            <InstagramIcon size={13} />
+                          )}
+                        </span>
+                      </div>
+
+                      <div
+                        className={`inline-block px-2.5 py-1 border-2 border-black rounded-lg font-mono text-xs font-black text-black ${
+                          isTikTok ? "bg-[#a3e635]" : "bg-[#ffdb58]"
+                        }`}
+                      >
+                        {reel.metric}
+                      </div>
+
+                      <h3 className="text-sm font-black text-black leading-snug line-clamp-2 mt-2">
+                        {reel.title}
+                      </h3>
+                      <p className="font-mono text-[11px] font-bold text-neutral-800 mt-1 truncate">
+                        {reel.brand}
+                      </p>
+                    </div>
+
+                    <div className="pt-2.5 border-t-2 border-dashed border-black/25 flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-black">
+                      <span>
+                        {isTikTok ? "Tonton di TikTok" : "Tonton di Instagram"}
+                      </span>
+                      <ExternalLink size={13} className="stroke-[2.5] shrink-0" />
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

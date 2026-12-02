@@ -23,6 +23,7 @@ import SocialFeedGrid from "./portfolio/SocialFeedGrid";
 import TypographyGallery from "./portfolio/TypographyGallery";
 import ImageLightboxModal from "./portfolio/ImageLightboxModal";
 import ClientLogos from "./portfolio/ClientLogos";
+import ScrollReveal from "./ui/ScrollReveal";
 
 export default function Portfolio() {
   const [filter, setFilter] = useState<
@@ -77,11 +78,10 @@ export default function Portfolio() {
           <button
             type="button"
             onClick={() => setFilter("all")}
-            className={`inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[44px] font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${
-              filter === "all"
+            className={`inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[44px] font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${filter === "all"
                 ? "bg-[#ff90e8] text-black translate-x-[-1px] translate-y-[-1px] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 : "bg-white text-neutral-800 hover:bg-[#ffdb58]"
-            }`}
+              }`}
           >
             <Layers size={16} className="stroke-[2.5]" />
             Semua ({portfolioProjects.length})
@@ -89,11 +89,10 @@ export default function Portfolio() {
           <button
             type="button"
             onClick={() => setFilter("website")}
-            className={`inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[44px] font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${
-              filter === "website"
+            className={`inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[44px] font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${filter === "website"
                 ? "bg-[#88aaee] text-black translate-x-[-1px] translate-y-[-1px] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 : "bg-white text-neutral-800 hover:bg-[#ffdb58]"
-            }`}
+              }`}
           >
             <Code size={16} className="stroke-[2.5]" />
             Web Development
@@ -101,11 +100,10 @@ export default function Portfolio() {
           <button
             type="button"
             onClick={() => setFilter("creative")}
-            className={`inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[44px] font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${
-              filter === "creative"
+            className={`inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[44px] font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${filter === "creative"
                 ? "bg-[#ffdb58] text-black translate-x-[-1px] translate-y-[-1px] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 : "bg-white text-neutral-800 hover:bg-[#ffdb58]"
-            }`}
+              }`}
           >
             <Video size={16} className="stroke-[2.5]" />
             Creative Talent & Video
@@ -113,11 +111,10 @@ export default function Portfolio() {
           <button
             type="button"
             onClick={() => setFilter("design")}
-            className={`inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[44px] font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${
-              filter === "design"
+            className={`inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[44px] font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${filter === "design"
                 ? "bg-[#bc95d4] text-black translate-x-[-1px] translate-y-[-1px] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 : "bg-white text-neutral-800 hover:bg-[#ffdb58]"
-            }`}
+              }`}
           >
             <Palette size={16} className="stroke-[2.5]" />
             Social Media Design
@@ -125,11 +122,10 @@ export default function Portfolio() {
           <button
             type="button"
             onClick={() => setFilter("typography")}
-            className={`inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[44px] font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${
-              filter === "typography"
+            className={`inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-2 min-h-[44px] font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${filter === "typography"
                 ? "bg-[#a3e635] text-black translate-x-[-1px] translate-y-[-1px] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 : "bg-white text-neutral-800 hover:bg-[#ffdb58]"
-            }`}
+              }`}
           >
             <Type size={16} className="stroke-[2.5]" />
             Typography ({typographyImages.length})
@@ -155,22 +151,28 @@ export default function Portfolio() {
 
         {/* Social Media Feed Instagram Showcase (DBB Series) */}
         {(filter === "all" || filter === "design") && (
-          <SocialFeedGrid
-            feeds={socialMediaFeeds}
-            onPreviewImage={setSelectedImage}
-          />
+          <ScrollReveal>
+            <SocialFeedGrid
+              feeds={socialMediaFeeds}
+              onPreviewImage={setSelectedImage}
+            />
+          </ScrollReveal>
         )}
 
         {/* Typography Gallery */}
         {(filter === "all" || filter === "typography") && (
-          <TypographyGallery
-            images={typographyImages}
-            onPreviewImage={setSelectedImage}
-          />
+          <ScrollReveal>
+            <TypographyGallery
+              images={typographyImages}
+              onPreviewImage={setSelectedImage}
+            />
+          </ScrollReveal>
         )}
 
         {/* Client & Community Logos */}
-        <ClientLogos clients={clients} />
+        <ScrollReveal>
+          <ClientLogos clients={clients} />
+        </ScrollReveal>
       </div>
 
       {/* Lightbox Modal */}

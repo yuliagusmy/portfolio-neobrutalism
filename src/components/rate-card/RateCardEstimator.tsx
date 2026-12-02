@@ -9,6 +9,9 @@ import {
   type RateCardService,
 } from "@/lib/data";
 import { formatRupiah } from "@/lib/utils";
+import { useSound } from "@/components/ui/SoundProvider";
+import { useToast } from "@/components/ui/ToastProvider";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import { Check, Copy, FileText, RotateCcw } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 
@@ -36,6 +39,8 @@ export default function RateCardEstimator({
   onReset,
 }: RateCardEstimatorProps) {
   const [copied, setCopied] = useState(false);
+  const { playSuccess } = useSound();
+  const { showToast } = useToast();
 
   const basePrice = selectedItem?.price ?? 0;
   const activeAddons = rateCardData.addons.filter((addon) => {
@@ -79,6 +84,7 @@ export default function RateCardEstimator({
   };
 
   const handleWhatsAppBooking = () => {
+    playSuccess();
     try {
       confetti({
         particleCount: 70,
@@ -100,6 +106,8 @@ export default function RateCardEstimator({
     try {
       await navigator.clipboard.writeText(buildSummaryText());
       setCopied(true);
+      playSuccess();
+      showToast("Ringkasan paket disalin, siap paste ke DM!", "success");
       setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
@@ -115,16 +123,19 @@ export default function RateCardEstimator({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Left: Add-Ons & Ketentuan */}
           <div className="lg:col-span-7 space-y-6">
-            <div>
-              <p className="font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider text-neutral-800 mb-1">
-                03 / Add-Ons &amp; Ketentuan
-              </p>
-              <h2 className="text-[clamp(1.35rem,5vw,2.1rem)] font-black text-black tracking-tight">
-                Tambahan Kebutuhan Campaign
-              </h2>
-            </div>
+            <ScrollReveal>
+              <div>
+                <p className="font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider text-neutral-800 mb-1">
+                  03 / Add-Ons &amp; Ketentuan
+                </p>
+                <h2 className="text-[clamp(1.35rem,5vw,2.1rem)] font-black text-black tracking-tight">
+                  Tambahan Kebutuhan Campaign
+                </h2>
+              </div>
+            </ScrollReveal>
 
-            <div className="space-y-3">
+            <ScrollReveal delay={50}>
+              <div className="space-y-3">
               {rateCardData.addons.map((addon) => {
                 const includedInBundle =
                   addon.id === "pin-reels" && Boolean(selectedItem?.includesPinReels);
@@ -191,9 +202,11 @@ export default function RateCardEstimator({
                 );
               })}
             </div>
+            </ScrollReveal>
 
             {/* Terms Box */}
-            <div className="bg-white border-2 sm:border-2.5 border-black rounded-2xl p-4 sm:p-5 shadow-[2.5px_2.5px_0px_0px_#000] sm:shadow-[4px_4px_0px_0px_#000]">
+            <ScrollReveal delay={90}>
+              <div className="bg-white border-2 sm:border-2.5 border-black rounded-2xl p-4 sm:p-5 shadow-[2.5px_2.5px_0px_0px_#000] sm:shadow-[4px_4px_0px_0px_#000]">
               <h3 className="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-black mb-3">
                 Ketentuan Kerja Sama
               </h3>
@@ -202,12 +215,14 @@ export default function RateCardEstimator({
                   <li key={term}>{term}</li>
                 ))}
               </ol>
-            </div>
+              </div>
+            </ScrollReveal>
           </div>
 
           {/* Right: Summary & Booking Card */}
           <div id="estimator-summary" className="lg:col-span-5 lg:sticky lg:top-28 scroll-mt-24">
-            <div className="bg-[#fffbeb] border-2 sm:border-3 border-black rounded-2xl p-4 sm:p-6 shadow-[3.5px_3.5px_0px_0px_#000] sm:shadow-[6px_6px_0px_0px_#000] space-y-4">
+            <ScrollReveal delay={70}>
+              <div className="bg-[#fffbeb] border-2 sm:border-3 border-black rounded-2xl p-4 sm:p-6 shadow-[3.5px_3.5px_0px_0px_#000] sm:shadow-[6px_6px_0px_0px_#000] space-y-4">
               <div className="flex items-center justify-between gap-2 pb-3 border-b-2 border-black">
                 <div>
                   <p className="font-mono text-[11px] font-black uppercase text-neutral-800">
@@ -326,7 +341,8 @@ export default function RateCardEstimator({
                   </Link>
                 </div>
               </div>
-            </div>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>
