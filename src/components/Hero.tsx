@@ -154,7 +154,10 @@ export default function Hero() {
                   </span>
                   <span className="relative inline-block max-w-full bg-[#88aaee] text-black px-3 sm:px-4 py-1 sm:py-1.5 border-2 sm:border-3 border-black rounded-lg sm:rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rotate-1 text-base sm:text-xl md:text-2xl lg:text-3xl font-black break-words">
                     {displayText || "\u00A0"}
-                    <span className="inline-block w-1.5 sm:w-2 h-4 sm:h-6 md:h-7 bg-black ml-1.5 align-middle animate-pulse"></span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-block w-1.5 sm:w-2 h-4 sm:h-6 md:h-7 bg-black ml-1.5 align-middle animate-pulse motion-reduce:animate-none"
+                    ></span>
                   </span>
                 </div>
               </div>

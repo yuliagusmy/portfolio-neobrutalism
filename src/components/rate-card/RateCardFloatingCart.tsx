@@ -51,6 +51,10 @@ export default function RateCardFloatingCart({
       className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:bottom-5 inset-x-0 z-[45] flex justify-center pointer-events-none px-2.5 sm:px-4 print:hidden"
     >
       <div className="pointer-events-auto w-full max-w-[375px] md:max-w-[460px] bg-[#fffbeb] border-2.5 sm:border-3 border-black rounded-2xl shadow-[4px_4px_0px_0px_#000] px-3 py-2 flex items-center justify-between gap-2.5">
+        <span className="sr-only" aria-live="polite" aria-atomic="true">
+          Paket terpilih: {selectedItem.name}
+          {activeAddonsCount > 0 ? ` dengan ${activeAddonsCount} add-on` : ""}, estimasi total {formatRupiah(grandTotal)}
+        </span>
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-10 h-10 bg-[#ffdb58] border-2 border-black rounded-xl flex items-center justify-center shrink-0">
             <ShoppingBag size={18} className="stroke-[2.5] text-black" />

@@ -61,9 +61,9 @@ export default function About() {
           <div className="inline-block px-3.5 py-1 bg-[#88aaee] text-black border-2.5 border-black rounded-xl font-black text-xs md:text-sm uppercase tracking-widest shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] mb-2.5 sm:mb-3 rotate-[-1deg]">
             Kenali Saya Lebih Dekat
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight">
             Tentang <span className="bg-[#bc95d4] px-3 py-0.5 border-2.5 border-black rounded-xl inline-block rotate-1">Saya</span>
-          </h2>
+          </h1>
           <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm md:text-base font-medium text-neutral-700">
             Perjalanan pendidikan, pengalaman organisasi, dan dedikasi saya dalam dunia teknologi & kreatif.
           </p>
@@ -223,9 +223,10 @@ export default function About() {
                 <div className="flex flex-wrap gap-2 mb-4 sm:mb-6">
                   {education.map((category, idx) => (
                     <button
+                      type="button"
                       key={category.category}
                       onClick={() => setActiveEduTab(idx)}
-                      className={`px-3.5 py-2 sm:px-4 sm:py-2 min-h-[44px] flex items-center justify-center font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${activeEduTab === idx
+                      className={`px-3.5 py-2 sm:px-4 sm:py-2 min-h-[44px] flex items-center justify-center font-black text-xs md:text-sm rounded-xl border-2.5 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all cursor-pointer ${activeEduTab === idx
                           ? "bg-[#bc95d4] text-black -translate-y-0.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
                           : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
                         }`}

@@ -48,9 +48,9 @@ export default function Certificates() {
           <div className="inline-block px-4 py-1 bg-[#a3e635] text-black border-2.5 border-black rounded-xl font-black text-xs md:text-sm uppercase tracking-widest shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] mb-3 rotate-1">
             Lisensi & Sertifikasi
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight">
             Sertifikat <span className="bg-[#bc95d4] px-3 py-0.5 border-2.5 border-black rounded-xl inline-block -rotate-1">Kompetensi</span>
-          </h2>
+          </h1>
           <p className="mt-3 text-sm md:text-base font-medium text-neutral-700">
             Koleksi 10 sertifikasi resmi terverifikasi dari Dicoding, Coursera, OPSWAT Academy, LinkedIn Learning, dan MySkill.
           </p>
@@ -142,9 +142,11 @@ export default function Certificates() {
                 {/* Card Main Body */}
                 <div className="flex-1 flex flex-col">
                   {/* Certificate Image Preview */}
-                  <div
+                  <button
+                    type="button"
                     onClick={() => setSelectedCert(cert)}
-                    className="relative aspect-[16/10] w-full bg-white border-b-3 border-black overflow-hidden cursor-pointer group/img"
+                    aria-label={`Perbesar sertifikat ${cert.title}`}
+                    className="relative block aspect-[16/10] w-full bg-white border-b-3 border-black overflow-hidden cursor-pointer group/img text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black"
                   >
                     <Image
                       src={cert.image}
@@ -153,17 +155,17 @@ export default function Certificates() {
                       unoptimized={cert.image.endsWith(".svg")}
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                    <div className="absolute inset-0 bg-black/0 group-hover/img:bg-black/20 transition-colors flex items-center justify-center">
+                    <span className="absolute inset-0 bg-black/0 group-hover/img:bg-black/20 transition-colors flex items-center justify-center">
                       <span className="opacity-0 group-hover/img:opacity-100 transition-opacity px-3 py-1 bg-black text-white text-xs font-black rounded-lg border-2 border-white shadow-[2px_2px_0px_0px_rgba(255,255,255,1)]">
                         Klik untuk Perbesar
                       </span>
-                    </div>
-                    <div className="absolute top-2.5 right-2.5">
+                    </span>
+                    <span className="absolute top-2.5 right-2.5">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 font-black text-[11px] uppercase bg-white text-black border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                         <ShieldCheck size={13} className="stroke-[3]" /> Terverifikasi
                       </span>
-                    </div>
-                  </div>
+                    </span>
+                  </button>
 
                   {/* Body Content */}
                   <div className="p-4 md:p-5 flex-1 flex flex-col justify-between">
@@ -227,6 +229,9 @@ export default function Certificates() {
       {/* Modal Zoom */}
       {selectedCert && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cert-modal-title"
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
           onClick={() => setSelectedCert(null)}
         >
@@ -250,14 +255,15 @@ export default function Certificates() {
                     </span>
                   )}
                 </div>
-                <h3 className="text-base sm:text-xl font-black text-black tracking-tight leading-snug">
+                <h3 id="cert-modal-title" className="text-base sm:text-xl font-black text-black tracking-tight leading-snug">
                   {selectedCert.title}
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setSelectedCert(null)}
                 aria-label="Tutup pratinjau sertifikat"
-                className="w-11 h-11 flex items-center justify-center bg-[#ff5f56] text-white border-2.5 border-black rounded-full font-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:scale-105 active:translate-x-0.5 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
+                className="w-11 h-11 flex items-center justify-center bg-[#ff5f56] text-black border-2.5 border-black rounded-full font-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:scale-105 active:translate-x-0.5 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <X size={20} className="stroke-[3]" />
               </button>

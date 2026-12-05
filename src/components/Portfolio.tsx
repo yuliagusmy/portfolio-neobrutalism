@@ -47,12 +47,12 @@ export default function Portfolio() {
           <div className="inline-block px-4 py-1.5 bg-[#ffdb58] text-black border-2.5 border-black rounded-xl font-black text-xs md:text-sm uppercase tracking-widest shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] mb-3 rotate-1">
             Karya & Kreasi
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight">
             Galeri{" "}
             <span className="bg-[#88aaee] px-3 py-0.5 border-2.5 border-black rounded-xl inline-block -rotate-1 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
               Portofolio
             </span>
-          </h2>
+          </h1>
           <p className="mt-3 text-sm md:text-base font-medium text-neutral-700">
             Koleksi proyek website, konten video campaign, desain publikasi media sosial, dan eksplorasi tipografi.
           </p>

@@ -52,8 +52,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={`${spaceGrotesk.variable} scroll-smooth`}>
       <body className="min-h-screen antialiased bg-[#e0d1ff] text-black selection:bg-[#ffdb58] selection:text-black flex flex-col pb-20 md:pb-0">
         <AppEnhancements>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:bg-[#ffdb58] focus:text-black focus:font-black focus:text-sm focus:border-2.5 focus:border-black focus:rounded-xl focus:shadow-[3px_3px_0px_#000] focus:outline-none"
+          >
+            Loncat ke konten utama
+          </a>
           <Navbar />
-          <main className="flex-1 pt-1 sm:pt-4 md:pt-24">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 pt-1 sm:pt-4 md:pt-24 focus:outline-none">
+            {children}
+          </main>
           <Footer />
           <BackToTop />
           <BottomNav />

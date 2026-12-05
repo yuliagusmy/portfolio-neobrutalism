@@ -27,6 +27,9 @@ export default function ImageLightboxModal({ selectedImage, onClose }: ImageLigh
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pratinjau gambar karya"
       className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
@@ -38,7 +41,7 @@ export default function ImageLightboxModal({ selectedImage, onClose }: ImageLigh
           type="button"
           onClick={onClose}
           aria-label="Tutup pratinjau gambar"
-          className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-11 h-11 flex items-center justify-center bg-[#ff5f56] text-white border-2.5 border-black rounded-full font-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer z-20"
+          className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 w-11 h-11 flex items-center justify-center bg-[#ff5f56] text-black border-2.5 border-black rounded-full font-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer z-20"
         >
           <X size={20} className="stroke-[3]" />
         </button>

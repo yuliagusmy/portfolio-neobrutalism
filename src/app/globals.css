@@ -252,11 +252,17 @@ body {
   animation: marquee 20s linear infinite;
 }
 
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* ===========================
    Scroll Smooth
    =========================== */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  scroll-padding-bottom: 6.5rem;
 }
 
 /* ===========================
@@ -336,6 +342,15 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .cursor-blink {
+    animation: none;
+  }
+
   .page-transition {
     animation: none;
   }

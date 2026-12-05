@@ -83,7 +83,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="pointer-events-auto hidden md:flex items-center gap-1 lg:gap-1.5">
+        <nav aria-label="Navigasi Utama" className="pointer-events-auto hidden md:flex items-center gap-1 lg:gap-1.5">
           {navLinks.map((link) => {
             const isActive =
               link.href === "/"
@@ -93,7 +93,8 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`px-2 lg:px-3 py-1.5 font-bold text-xs lg:text-sm whitespace-nowrap rounded-xl border-2 transition-all ${
+                aria-current={isActive ? "page" : undefined}
+                className={`px-2 lg:px-3 py-1.5 font-bold text-xs lg:text-sm whitespace-nowrap rounded-xl border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all ${
                   isActive
                     ? "bg-[#bc95d4] text-black border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] translate-x-[-1px] translate-y-[-1px]"
                     : "border-transparent text-neutral-800 hover:border-black hover:bg-[#ffdb58] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"

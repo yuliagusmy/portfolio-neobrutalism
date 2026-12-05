@@ -45,9 +45,11 @@ export default function SocialFeedGrid({ feeds, onPreviewImage }: SocialFeedGrid
                 </span>
               </div>
 
-              <div
+              <button
+                type="button"
                 onClick={() => onPreviewImage(feed.image)}
-                className="relative aspect-[4/5] w-full bg-neutral-100 overflow-hidden cursor-pointer"
+                aria-label={`Perbesar desain ${feed.title}`}
+                className="relative block aspect-[4/5] w-full bg-neutral-100 overflow-hidden cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black"
               >
                 <Image
                   src={feed.image}
@@ -56,12 +58,12 @@ export default function SocialFeedGrid({ feeds, onPreviewImage }: SocialFeedGrid
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                <span className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
                   <span className="p-2 bg-[#ffdb58] border-2 border-black rounded-xl text-black font-black text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center gap-1.5">
                     <Eye size={14} /> Perbesar Detail
                   </span>
-                </div>
-              </div>
+                </span>
+              </button>
 
               <div className="p-4">
                 <h4 className="font-black text-base text-black mb-1 leading-snug">

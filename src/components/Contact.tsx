@@ -91,7 +91,7 @@ export default function Contact() {
     const text = encodeURIComponent(
       `Halo Agus, saya ${formData.name || "rekan Anda"} ingin berdiskusi terkait kolaborasi / proyek: ${formData.message || "Mari terhubung!"}`
     );
-    window.open(`https://wa.me/6285341920479?text=${text}`, "_blank");
+    window.open(`https://wa.me/6285341920479?text=${text}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -102,9 +102,9 @@ export default function Contact() {
           <div className="inline-block px-3.5 py-1 bg-[#ffdb58] text-black border-2.5 border-black rounded-xl font-black text-xs md:text-sm uppercase tracking-widest shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] mb-2.5 sm:mb-3 rotate-[-1deg]">
             Mari Terhubung
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-black tracking-tight">
             Hubungi <span className="bg-[#ff90e8] px-3 py-0.5 border-2.5 border-black rounded-xl inline-block rotate-1">Saya</span>
-          </h2>
+          </h1>
           <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm md:text-base font-medium text-neutral-700">
             Punya ide proyek, tawaran pekerjaan, atau sekadar ingin berdiskusi? Jangan ragu mengirimkan pesan!
           </p>
@@ -136,8 +136,10 @@ export default function Contact() {
                       </div>
                     </div>
                     <button
+                      type="button"
                       onClick={handleCopyEmail}
-                      className="shrink-0 p-2 min-h-[40px] bg-white hover:bg-[#ffdb58] text-black border-2 border-black rounded-lg font-bold text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1 cursor-pointer"
+                      aria-label="Salin alamat email"
+                      className="shrink-0 p-2 min-h-[40px] bg-white hover:bg-[#ffdb58] text-black border-2 border-black rounded-lg font-bold text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all flex items-center gap-1 cursor-pointer"
                       title="Salin Email"
                     >
                       {copied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
@@ -226,7 +228,11 @@ export default function Contact() {
                 </div>
 
                 {isSubmitted ? (
-                  <div className="p-8 bg-[#a3e635] border-3.5 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-center space-y-4">
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="p-8 bg-[#a3e635] border-3.5 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-center space-y-4"
+                  >
                     <span className="inline-block p-3 bg-white border-2.5 border-black rounded-2xl text-3xl shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                       📬
                     </span>
@@ -243,18 +249,20 @@ export default function Contact() {
                         <span>Buka Ulang Email</span>
                       </a>
                       <button
+                        type="button"
                         onClick={handleWhatsAppDirect}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ffdb58] hover:bg-[#ffe680] text-black font-black text-sm uppercase tracking-wider border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ffdb58] hover:bg-[#ffe680] text-black font-black text-sm uppercase tracking-wider border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer"
                       >
                         <WhatsAppIcon size={18} />
                         <span>Atau Chat WhatsApp</span>
                       </button>
                       <button
+                        type="button"
                         onClick={() => {
                           setIsSubmitted(false);
                           setFormData({ name: "", email: "", subject: "", message: "" });
                         }}
-                        className="px-5 py-2.5 bg-[#bc95d4] text-black font-black text-sm uppercase tracking-wider border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-[#cca8e3]"
+                        className="px-5 py-2.5 bg-[#bc95d4] text-black font-black text-sm uppercase tracking-wider border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-[#cca8e3] cursor-pointer"
                       >
                         Tulis Pesan Baru
                       </button>
@@ -264,57 +272,63 @@ export default function Contact() {
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs md:text-sm font-black uppercase text-neutral-800 mb-1.5">
+                        <label htmlFor="contact-name" className="block text-xs md:text-sm font-black uppercase text-neutral-800 mb-1.5">
                           Nama Lengkap *
                         </label>
                         <input
+                          id="contact-name"
                           type="text"
+                          autoComplete="name"
                           required
                           placeholder="e.g. John Doe"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="w-full px-4 py-3 bg-[#faf8ff] border-2.5 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:bg-white focus:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all placeholder:text-neutral-400"
+                          className="w-full px-4 py-3 bg-[#faf8ff] border-2.5 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:bg-white focus:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all placeholder:text-neutral-600"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs md:text-sm font-black uppercase text-neutral-800 mb-1.5">
+                        <label htmlFor="contact-email" className="block text-xs md:text-sm font-black uppercase text-neutral-800 mb-1.5">
                           Alamat Email *
                         </label>
                         <input
+                          id="contact-email"
                           type="email"
+                          autoComplete="email"
                           required
                           placeholder="name@example.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full px-4 py-3 bg-[#faf8ff] border-2.5 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:bg-white focus:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all placeholder:text-neutral-400"
+                          className="w-full px-4 py-3 bg-[#faf8ff] border-2.5 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:bg-white focus:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all placeholder:text-neutral-600"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs md:text-sm font-black uppercase text-neutral-800 mb-1.5">
+                      <label htmlFor="contact-subject" className="block text-xs md:text-sm font-black uppercase text-neutral-800 mb-1.5">
                         Subjek Pesan
                       </label>
                       <input
+                        id="contact-subject"
                         type="text"
                         placeholder="e.g. Diskusi Proyek Website / Kolaborasi"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#faf8ff] border-2.5 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:bg-white focus:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all placeholder:text-neutral-400"
+                        className="w-full px-4 py-3 bg-[#faf8ff] border-2.5 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:bg-white focus:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all placeholder:text-neutral-600"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs md:text-sm font-black uppercase text-neutral-800 mb-1.5">
+                      <label htmlFor="contact-message" className="block text-xs md:text-sm font-black uppercase text-neutral-800 mb-1.5">
                         Isi Pesan *
                       </label>
                       <textarea
+                        id="contact-message"
                         rows={5}
                         required
                         placeholder="Tuliskan pesan, penawaran, atau pertanyaan Anda di sini..."
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full px-4 py-3 bg-[#faf8ff] border-2.5 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:bg-white focus:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all placeholder:text-neutral-400 resize-none"
+                        className="w-full px-4 py-3 bg-[#faf8ff] border-2.5 border-black rounded-xl text-sm font-bold text-black focus:outline-none focus:bg-white focus:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all placeholder:text-neutral-600 resize-none"
                       ></textarea>
                     </div>
 

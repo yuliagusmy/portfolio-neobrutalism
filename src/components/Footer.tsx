@@ -93,9 +93,10 @@ export default function Footer() {
 
             {/* Back to top button */}
             <button
+              type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="w-11 h-11 flex items-center justify-center bg-[#a3e635] hover:bg-[#86efac] text-black border-2 border-black rounded-xl shadow-[2.5px_2.5px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+              className="w-11 h-11 flex items-center justify-center bg-[#a3e635] hover:bg-[#86efac] text-black border-2 border-black rounded-xl shadow-[2.5px_2.5px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black transition-all cursor-pointer"
               title="Kembali ke Atas"
             >
               <ArrowUp size={18} className="stroke-[3]" />
