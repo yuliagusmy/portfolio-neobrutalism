@@ -30,7 +30,7 @@ export default function ImageLightboxModal({ selectedImage, onClose }: ImageLigh
       role="dialog"
       aria-modal="true"
       aria-label="Pratinjau gambar karya"
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
@@ -50,6 +50,7 @@ export default function ImageLightboxModal({ selectedImage, onClose }: ImageLigh
           <img
             src={selectedImage}
             alt="Pratinjau Karya"
+            decoding="async"
             className="max-h-[68vh] max-w-[85vw] sm:max-w-md w-auto h-auto object-contain"
           />
         </div>

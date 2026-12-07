@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { personalInfo, navLinks, socialLinks } from "@/lib/data";
-import { ArrowUp, Heart, Sparkles } from "lucide-react";
+import { ArrowUp, Code2 } from "lucide-react";
 import {
   InstagramIcon,
   LinkedInIcon,
@@ -34,14 +34,21 @@ export default function Footer() {
       {/* Footer Marquee */}
       <div className="w-full bg-[#ff90e8] border-b-3 border-black py-2.5 overflow-hidden whitespace-nowrap select-none">
         <div className="inline-flex gap-8 items-center font-black text-xs md:text-sm tracking-wider uppercase animate-marquee">
-          <span>✨ YULIAGUS M. YUNUS</span>
-          <span>⚡ FRONT-END DEVELOPER</span>
-          <span>🚀 OPEN FOR OPPORTUNITIES</span>
-          <span>🌟 BASED IN MAKASSAR</span>
-          <span>✨ YULIAGUS M. YUNUS</span>
-          <span>⚡ FRONT-END DEVELOPER</span>
-          <span>🚀 OPEN FOR OPPORTUNITIES</span>
-          <span>🌟 BASED IN MAKASSAR</span>
+          <span>YULIAGUS M. YUNUS</span>
+          <span aria-hidden="true">•</span>
+          <span>FRONT-END DEVELOPER</span>
+          <span aria-hidden="true">•</span>
+          <span>OPEN FOR OPPORTUNITIES</span>
+          <span aria-hidden="true">•</span>
+          <span>BASED IN MAKASSAR</span>
+          <span aria-hidden="true">•</span>
+          <span>YULIAGUS M. YUNUS</span>
+          <span aria-hidden="true">•</span>
+          <span>FRONT-END DEVELOPER</span>
+          <span aria-hidden="true">•</span>
+          <span>OPEN FOR OPPORTUNITIES</span>
+          <span aria-hidden="true">•</span>
+          <span>BASED IN MAKASSAR</span>
         </div>
       </div>
 
@@ -51,7 +58,7 @@ export default function Footer() {
           <div className="md:col-span-5 space-y-3">
             <Link href="/" className="inline-flex items-center gap-2 font-black text-2xl text-black">
               <span className="inline-flex items-center justify-center w-9 h-9 bg-[#bc95d4] border-2 border-black rounded-xl font-black text-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                ⚡
+                <Code2 size={18} className="stroke-[2.8]" aria-hidden="true" />
               </span>
               <span>
                 {personalInfo.brand}

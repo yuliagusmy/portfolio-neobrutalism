@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { certificates, CertificateItem } from "@/lib/data";
-import { Award, ExternalLink, Calendar, CheckCircle2, ShieldCheck, X } from "lucide-react";
+import { ExternalLink, Calendar, ShieldCheck, X, ZoomIn } from "lucide-react";
 
 const THEMES = [
   { cardBg: "bg-[#a3e635]" }, // Lime
@@ -152,6 +152,7 @@ export default function Certificates() {
                       src={cert.image}
                       alt={cert.title}
                       fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       unoptimized={cert.image.endsWith(".svg")}
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
@@ -206,9 +207,10 @@ export default function Certificates() {
                   <button
                     type="button"
                     onClick={() => setSelectedCert(cert)}
-                    className="min-h-[44px] text-xs font-black uppercase text-black hover:underline flex items-center gap-1 cursor-pointer"
+                    className="min-h-[44px] text-xs font-black uppercase text-black hover:underline flex items-center gap-1.5 cursor-pointer"
                   >
-                    <span>🔍 Perbesar</span>
+                    <ZoomIn size={14} className="stroke-[2.5]" aria-hidden="true" />
+                    <span>Perbesar</span>
                   </button>
                   <a
                     href={cert.link}
@@ -232,7 +234,7 @@ export default function Certificates() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="cert-modal-title"
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3 sm:p-4"
           onClick={() => setSelectedCert(null)}
         >
           <div

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Eye } from "lucide-react";
+import { Eye, PenTool } from "lucide-react";
 
 export interface TypographyGalleryProps {
   images: string[];
@@ -11,8 +11,8 @@ export default function TypographyGallery({ images, onPreviewImage }: Typography
     <div className="mt-8 pt-10 border-t-3 border-black">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <span className="p-2.5 bg-[#a3e635] border-2.5 border-black rounded-xl font-black text-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            ✍️
+          <span className="p-2.5 bg-[#a3e635] border-2.5 border-black rounded-xl font-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+            <PenTool size={20} className="stroke-[2.5]" aria-hidden="true" />
           </span>
           <div>
             <h3 className="text-xl md:text-2xl font-black text-black">

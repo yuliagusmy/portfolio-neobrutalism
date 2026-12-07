@@ -115,9 +115,8 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-5 sm:space-y-6">
             <ScrollReveal>
               <div className="bg-white border-3.5 border-black rounded-2xl p-4 sm:p-6 md:p-8 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                <h3 className="text-xl sm:text-2xl font-black text-black tracking-tight mb-3 sm:mb-4 flex items-center gap-2">
-                  <span>Informasi Kontak</span>
-                  <span className="text-lg sm:text-xl">📫</span>
+                <h3 className="text-xl sm:text-2xl font-black text-black tracking-tight mb-3 sm:mb-4">
+                  Informasi Kontak
                 </h3>
                 <p className="text-xs sm:text-sm font-medium text-neutral-700 leading-relaxed mb-5 sm:mb-6">
                   {personalInfo.friendMessage2}
@@ -222,8 +221,8 @@ export default function Contact() {
                       Otomatis membuka aplikasi email Anda
                     </p>
                   </div>
-                  <span className="p-2 bg-[#ffdb58] border-2 border-black rounded-xl font-black text-xl shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                    ✉️
+                  <span className="p-2 bg-[#ffdb58] border-2 border-black rounded-xl font-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <Mail size={20} className="stroke-[2.5]" aria-hidden="true" />
                   </span>
                 </div>
 
@@ -233,8 +232,8 @@ export default function Contact() {
                     aria-live="polite"
                     className="p-8 bg-[#a3e635] border-3.5 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-center space-y-4"
                   >
-                    <span className="inline-block p-3 bg-white border-2.5 border-black rounded-2xl text-3xl shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                      📬
+                    <span className="inline-flex items-center justify-center p-3 bg-white border-2.5 border-black rounded-2xl text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                      <Check size={24} className="stroke-[3]" aria-hidden="true" />
                     </span>
                     <h4 className="text-2xl font-black text-black">Aplikasi Email Anda Dibuka!</h4>
                     <p className="text-sm font-bold text-neutral-900 max-w-md mx-auto leading-relaxed">

@@ -7,7 +7,7 @@ import { personalInfo, navLinks } from "@/lib/data";
 import { useCommandPalette } from "@/components/ui/CommandPalette";
 import { useSound } from "@/components/ui/SoundProvider";
 import { useToast } from "@/components/ui/ToastProvider";
-import { FileDown, FileText, Search, Volume2, VolumeX } from "lucide-react";
+import { FileDown, FileText, Search, Volume2, VolumeX, Code2 } from "lucide-react";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -70,7 +70,7 @@ export default function Navbar() {
             className="inline-flex items-center gap-2 group font-black text-base sm:text-lg md:text-2xl tracking-tight text-black bg-white border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] px-3 py-1.5 md:p-0 md:bg-transparent md:border-0 md:shadow-none hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all"
           >
             <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 bg-[#bc95d4] border-2 border-black rounded-lg sm:rounded-xl font-black text-sm sm:text-base md:text-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] group-hover:rotate-6 group-hover:scale-105 transition-transform">
-              ⚡
+              <Code2 size={18} className="stroke-[2.8]" aria-hidden="true" />
             </span>
             <span className="font-extrabold tracking-tight">
               {personalInfo.brand}

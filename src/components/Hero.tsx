@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { personalInfo, socialLinks } from "@/lib/data";
-import { ArrowRight, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, Mail, Code2, Layers, GraduationCap, Palette, Globe } from "lucide-react";
 import {
   InstagramIcon,
   LinkedInIcon,
@@ -28,20 +28,24 @@ const iconMap: Record<string, React.ReactNode> = {
 function ProfileCardFrame({
   className = "",
   imgSize = "max-w-[240px] md:max-w-[300px]",
+  priority = false,
 }: {
   className?: string;
   imgSize?: string;
+  priority?: boolean;
 }) {
   return (
     <div className={`relative group w-full mx-auto ${className}`}>
       {/* Floating Top Badge */}
-      <div className="absolute -top-2 -right-2 sm:-top-3 sm:-right-3 bg-[#ffdb58] text-black border-2 border-black rounded-lg sm:rounded-xl px-2 sm:px-2.5 py-0.5 sm:py-1 font-black text-[10px] sm:text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] rotate-3 z-20 hover:scale-105 transition-transform whitespace-nowrap">
-        ⚡ Front-End Dev
+      <div className="absolute -top-2 -right-2 sm:-top-3 sm:-right-3 bg-[#ffdb58] text-black border-2 border-black rounded-lg sm:rounded-xl px-2 sm:px-2.5 py-0.5 sm:py-1 font-black text-[10px] sm:text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] rotate-3 z-20 hover:scale-105 transition-transform whitespace-nowrap inline-flex items-center gap-1">
+        <Code2 size={12} className="stroke-[2.5]" aria-hidden="true" />
+        <span>Front-End Dev</span>
       </div>
 
       {/* Floating Bottom Badge */}
-      <div className="absolute -bottom-2 -left-2 sm:-bottom-3 sm:-left-3 bg-[#a3e635] text-black border-2 border-black rounded-lg sm:rounded-xl px-2 sm:px-2.5 py-0.5 sm:py-1 font-black text-[10px] sm:text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] -rotate-3 z-20 hover:scale-105 transition-transform whitespace-nowrap">
-        🚀 React & Next.js
+      <div className="absolute -bottom-2 -left-2 sm:-bottom-3 sm:-left-3 bg-[#a3e635] text-black border-2 border-black rounded-lg sm:rounded-xl px-2 sm:px-2.5 py-0.5 sm:py-1 font-black text-[10px] sm:text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] -rotate-3 z-20 hover:scale-105 transition-transform whitespace-nowrap inline-flex items-center gap-1">
+        <Layers size={12} className="stroke-[2.5]" aria-hidden="true" />
+        <span>React &amp; Next.js</span>
       </div>
 
       {/* Decorative shadow layer */}
@@ -72,14 +76,16 @@ function ProfileCardFrame({
             sizes="(max-width: 640px) 240px, 320px"
             style={{ objectPosition: "center 32%" }}
             className="object-cover scale-110 hover:scale-115 transition-transform duration-300"
-            priority
+            priority={priority}
+            loading={priority ? undefined : "eager"}
           />
         </div>
 
         {/* Badges Floating over Card */}
         <div className="mt-2.5 sm:mt-3.5 flex items-center justify-center">
-          <div className="bg-white px-2.5 py-1 sm:px-3 sm:py-1 border-1.5 sm:border-2 border-black rounded-lg sm:rounded-xl font-black text-[11px] sm:text-xs shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] sm:shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] text-center">
-            🎓 Universitas Handayani Makassar
+          <div className="bg-white px-2.5 py-1 sm:px-3 sm:py-1 border-1.5 sm:border-2 border-black rounded-lg sm:rounded-xl font-black text-[11px] sm:text-xs shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] sm:shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] text-center inline-flex items-center gap-1.5">
+            <GraduationCap size={14} className="stroke-[2.5] shrink-0" aria-hidden="true" />
+            <span>Universitas Handayani Makassar</span>
           </div>
         </div>
       </div>
@@ -95,12 +101,13 @@ export default function Hero() {
   useEffect(() => {
     const fullText = personalInfo.typingTexts[currentTextIdx];
     const speed = isDeleting ? 60 : 120;
+    let pauseTimer: ReturnType<typeof setTimeout> | undefined;
 
     const timer = setTimeout(() => {
       if (!isDeleting) {
         setDisplayText(fullText.substring(0, displayText.length + 1));
         if (displayText.length + 1 === fullText.length) {
-          setTimeout(() => setIsDeleting(true), 1600);
+          pauseTimer = setTimeout(() => setIsDeleting(true), 1600);
         }
       } else {
         setDisplayText(fullText.substring(0, displayText.length - 1));
@@ -111,7 +118,10 @@ export default function Hero() {
       }
     }, speed);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (pauseTimer) clearTimeout(pauseTimer);
+    };
   }, [displayText, isDeleting, currentTextIdx]);
 
   return (
@@ -121,8 +131,9 @@ export default function Hero() {
     >
       {/* Background Decorative Floating Sticker */}
       <div className="absolute bottom-16 right-6 2xl:right-16 hidden xl:block rotate-6 pointer-events-none z-10">
-        <span className="px-3.5 py-1.5 font-black text-xs uppercase bg-[#ff90e8] text-black border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] inline-block hover:scale-105 transition-transform">
-          🎨 Creative Coder
+        <span className="px-3.5 py-1.5 font-black text-xs uppercase bg-[#ff90e8] text-black border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] inline-flex items-center gap-1.5 hover:scale-105 transition-transform">
+          <Palette size={14} className="stroke-[2.5]" aria-hidden="true" />
+          <span>Creative Coder</span>
         </span>
       </div>
 
@@ -209,7 +220,7 @@ export default function Hero() {
                     aria-label={social.name}
                     className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center bg-white hover:bg-[#88aaee] text-black border-2 border-black rounded-xl shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all"
                   >
-                    {iconMap[social.icon] || <Sparkles size={16} />}
+                    {iconMap[social.icon] || <Globe size={16} />}
                   </a>
                 ))}
               </div>
@@ -219,6 +230,7 @@ export default function Hero() {
           {/* Desktop-Only Avatar Card (Right Column) */}
           <div className="lg:col-span-5 hidden lg:flex justify-center items-center w-full">
             <ProfileCardFrame
+              priority
               className="max-w-[320px] md:max-w-[350px]"
               imgSize="max-w-[260px] md:max-w-[290px]"
             />

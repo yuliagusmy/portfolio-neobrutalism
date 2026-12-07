@@ -132,7 +132,7 @@ export default function BottomNav() {
           paddingBottom: `${currentPadY}px`,
           transition: `max-width 0.35s ${cubicBezierEase}, padding 0.35s ${cubicBezierEase}, box-shadow 0.35s ${cubicBezierEase}`,
         }}
-        className="pointer-events-auto w-full bg-white/95 backdrop-blur-md border-3 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center justify-between gap-1 transition-all"
+        className="pointer-events-auto w-full bg-white border-3 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center justify-between gap-1 transition-all"
       >
         {navItems.map((item) => {
           const active = item.isActive(pathname);
@@ -143,7 +143,7 @@ export default function BottomNav() {
               <Link
                 key={item.id}
                 href={item.href}
-                prefetch={true}
+                prefetch={false}
                 style={{
                   paddingLeft: `${currentActivePadX}px`,
                   paddingRight: `${currentActivePadX}px`,
@@ -173,7 +173,7 @@ export default function BottomNav() {
             <Link
               key={item.id}
               href={item.href}
-              prefetch={true}
+              prefetch={false}
               aria-label={item.label}
               style={{
                 width: `${iconBtnSize}px`,

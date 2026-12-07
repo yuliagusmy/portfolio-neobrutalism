@@ -11,14 +11,15 @@ import {
 } from "@/lib/data";
 import {
   GraduationCap,
-  Users,
-  Award,
-  BookOpen,
-  Code2,
-  Palette,
-  Compass,
-  CheckCircle2,
   Calendar,
+  User,
+  Target,
+  PenTool,
+  Brain,
+  HeartHandshake,
+  MessageCircle,
+  Wrench,
+  Building2,
 } from "lucide-react";
 
 export default function About() {
@@ -33,25 +34,25 @@ export default function About() {
       {/* Marquee Banner */}
       <div className="w-full bg-[#ffdb58] border-b-3 border-black py-2.5 sm:py-3 overflow-hidden whitespace-nowrap mb-8 sm:mb-12 select-none shadow-[inset_0_-2px_0_rgba(0,0,0,1)]">
         <div className="inline-flex gap-8 items-center font-black text-xs sm:text-sm md:text-base tracking-wider uppercase animate-marquee">
-          <span>⚡ Front-End Development</span>
-          <span>•</span>
-          <span>🎨 Social Media Design</span>
-          <span>•</span>
-          <span>✍️ Typography Specialist</span>
-          <span>•</span>
-          <span>🌍 Traveler & Explorer</span>
-          <span>•</span>
-          <span>💡 Dicoding Certified</span>
-          <span>•</span>
-          <span>⚡ Front-End Development</span>
-          <span>•</span>
-          <span>🎨 Social Media Design</span>
-          <span>•</span>
-          <span>✍️ Typography Specialist</span>
-          <span>•</span>
-          <span>🌍 Traveler & Explorer</span>
-          <span>•</span>
-          <span>💡 Dicoding Certified</span>
+          <span>Front-End Development</span>
+          <span aria-hidden="true">•</span>
+          <span>Social Media Design</span>
+          <span aria-hidden="true">•</span>
+          <span>Typography Specialist</span>
+          <span aria-hidden="true">•</span>
+          <span>Traveler &amp; Explorer</span>
+          <span aria-hidden="true">•</span>
+          <span>Dicoding Certified</span>
+          <span aria-hidden="true">•</span>
+          <span>Front-End Development</span>
+          <span aria-hidden="true">•</span>
+          <span>Social Media Design</span>
+          <span aria-hidden="true">•</span>
+          <span>Typography Specialist</span>
+          <span aria-hidden="true">•</span>
+          <span>Traveler &amp; Explorer</span>
+          <span aria-hidden="true">•</span>
+          <span>Dicoding Certified</span>
         </div>
       </div>
 
@@ -78,12 +79,12 @@ export default function About() {
               <div className="relative bg-white border-3 border-black rounded-2xl p-4 sm:p-6 md:p-8 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
                 {/* Tape sticker on top */}
                 <div className="absolute -top-3 right-4 sm:right-8 px-3 py-0.5 tape-badge font-mono text-[10px] font-black uppercase text-black border border-black rotate-2">
-                  📌 PROFILE STORY
+                  PROFILE STORY
                 </div>
 
                 <div className="flex items-center gap-2 mb-3.5 sm:mb-4 pb-2.5 sm:pb-3 border-b-2.5 border-black">
-                  <span className="p-1.5 sm:p-2 bg-[#ffdb58] border-2 border-black rounded-lg font-black text-base shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                    👋
+                  <span className="p-1.5 sm:p-2 bg-[#ffdb58] border-2 border-black rounded-lg font-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <User size={18} className="stroke-[2.5]" aria-hidden="true" />
                   </span>
                   <div>
                     <h3 className="text-lg sm:text-xl md:text-2xl font-black text-black">
@@ -96,19 +97,26 @@ export default function About() {
                 {/* Story Highlights Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-3.5 sm:mb-4">
                   <div className="p-3 bg-[#e0d1ff] border-2 border-black rounded-xl shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                    <span className="font-black text-xs uppercase text-black block mb-1">🎯 Fokus Utama</span>
+                    <span className="font-black text-xs uppercase text-black inline-flex items-center gap-1.5 mb-1">
+                      <Target size={14} className="stroke-[2.5]" aria-hidden="true" />
+                      <span>Fokus Utama</span>
+                    </span>
                     <p className="text-xs font-semibold text-neutral-800">Antarmuka Pengguna (UI) yang responsif, taktil, dan estetis.</p>
                   </div>
                   <div className="p-3 bg-[#fef08a] border-2 border-black rounded-xl shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                    <span className="font-black text-xs uppercase text-black block mb-1">✍️ Minat Kreatif</span>
+                    <span className="font-black text-xs uppercase text-black inline-flex items-center gap-1.5 mb-1">
+                      <PenTool size={14} className="stroke-[2.5]" aria-hidden="true" />
+                      <span>Minat Kreatif</span>
+                    </span>
                     <p className="text-xs font-semibold text-neutral-800">Social Media Design, Typography, dan eksplorasi visual branding.</p>
                   </div>
                 </div>
 
                 {/* Personality & Persona Badges (Authentic Instagram & LinkedIn Data) */}
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-3.5 sm:mb-4">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#ffdb58] border-2 border-black rounded-lg font-black text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                    🧠 {personalInfo.mbti}
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#ffdb58] border-2 border-black rounded-lg font-black text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <Brain size={14} className="stroke-[2.5]" aria-hidden="true" />
+                    <span>{personalInfo.mbti}</span>
                   </span>
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#a3e635] border-2 border-black rounded-lg font-black text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                     {personalInfo.socialBattery}
@@ -116,8 +124,9 @@ export default function About() {
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#ff90e8] border-2 border-black rounded-lg font-black text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                     {personalInfo.vibe}
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#88aaee] border-2 border-black rounded-lg font-black text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                    🤝 Info Positif
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#88aaee] border-2 border-black rounded-lg font-black text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <HeartHandshake size={14} className="stroke-[2.5]" aria-hidden="true" />
+                    <span>Info Positif</span>
                   </span>
                 </div>
 
@@ -145,9 +154,10 @@ export default function About() {
                   </div>
                 </div>
 
-                <div className="p-3.5 sm:p-4 bg-[#bbf7d0] border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+                <div className="p-3.5 sm:p-4 bg-[#bbf7d0] border-2.5 border-black rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] flex items-start gap-2.5">
+                  <MessageCircle size={16} className="stroke-[2.5] text-black shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="text-xs md:text-sm font-extrabold text-black">
-                    💬 {personalInfo.friendMessage}
+                    {personalInfo.friendMessage}
                   </p>
                 </div>
               </div>
@@ -158,8 +168,8 @@ export default function About() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2 px-1">
                   <div className="flex items-center gap-2">
-                    <span className="p-1.5 bg-[#ffdb58] border-2 border-black rounded-lg font-black text-sm shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                      ⚡
+                    <span className="p-1.5 bg-[#ffdb58] border-2 border-black rounded-lg font-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                      <Wrench size={16} className="stroke-[2.5]" aria-hidden="true" />
                     </span>
                     <h3 className="text-lg md:text-xl font-black text-black">
                       Keahlian & Toolkit (Bento)
@@ -210,11 +220,11 @@ export default function About() {
               <div className="bg-white border-3 border-black rounded-2xl p-4 sm:p-6 md:p-8 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]">
                 <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-4 pb-2.5 sm:pb-3 border-b-2.5 border-black">
                   <div className="flex items-center gap-2">
-                    <span className="p-1.5 sm:p-2 bg-[#88aaee] border-2 border-black rounded-lg font-black text-base shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                      🎓
+                    <span className="p-1.5 sm:p-2 bg-[#88aaee] border-2 border-black rounded-lg font-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                      <GraduationCap size={20} className="stroke-[2.5]" aria-hidden="true" />
                     </span>
                     <h3 className="text-lg sm:text-xl md:text-2xl font-black text-black">
-                      Pendidikan & MBKM
+                      Pendidikan &amp; MBKM
                     </h3>
                   </div>
                 </div>
@@ -264,8 +274,8 @@ export default function About() {
             <ScrollReveal delay={80}>
               <div className="bg-white border-3 border-black rounded-2xl p-4 sm:p-6 md:p-8 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]">
                 <div className="flex items-center gap-2 mb-3.5 sm:mb-4 pb-2.5 sm:pb-3 border-b-2.5 border-black">
-                  <span className="p-1.5 sm:p-2 bg-[#ff90e8] border-2 border-black rounded-lg font-black text-base shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                    🏛️
+                  <span className="p-1.5 sm:p-2 bg-[#ff90e8] border-2 border-black rounded-lg font-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    <Building2 size={20} className="stroke-[2.5]" aria-hidden="true" />
                   </span>
                   <div>
                     <h3 className="text-lg sm:text-xl md:text-2xl font-black text-black">
