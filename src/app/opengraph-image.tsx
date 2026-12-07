@@ -175,7 +175,7 @@ export default async function Image() {
                 fontWeight: 800,
               }}
             >
-              <span>portofolio-yuliagus.vercel.app</span>
+              <span>yuliagusmyunus.is-a.dev</span>
               <span style={{ color: "#ffdb58" }}>Makassar, Indonesia</span>
             </div>
           </div>

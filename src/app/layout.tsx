@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portofolio-yuliagus.vercel.app"),
+  metadataBase: new URL("https://yuliagusmyunus.is-a.dev"),
   title: "Yuliagus M. Yunus | Portfolio",
   description:
     "Portfolio Yuliagus M. Yunus - Front-End Web Developer, Social Media Designer, dan Typography Enthusiast dari Makassar.",
