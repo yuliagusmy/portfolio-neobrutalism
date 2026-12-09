@@ -50,6 +50,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${spaceGrotesk.variable} scroll-smooth`}>
+      <head>
+        <meta
+          name="impact-site-verification"
+          content="a195eb88-209d-485a-96ae-30194c566a37"
+          {...({ value: "a195eb88-209d-485a-96ae-30194c566a37" } as Record<string, string>)}
+        />
+      </head>
       <body className="min-h-screen antialiased bg-[#e0d1ff] text-black selection:bg-[#ffdb58] selection:text-black flex flex-col pb-20 md:pb-0">
         <AppEnhancements>
           <a
