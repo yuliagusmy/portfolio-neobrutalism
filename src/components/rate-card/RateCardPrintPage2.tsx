@@ -191,10 +191,10 @@ export default function RateCardPrintPage2() {
 
         <div className="flex items-center justify-between font-mono text-[11px] font-black text-black">
           <a
-            href="https://portofolio-yuliagus.vercel.app/rate-card"
+            href="https://yuliagusmyunus.is-a.dev/rate-card"
             className="underline"
           >
-            Kalkulator Interaktif: portofolio-yuliagus.vercel.app/rate-card
+            Kalkulator Interaktif: yuliagusmyunus.is-a.dev/rate-card
           </a>
           <span>Halaman 2 / 2</span>
         </div>

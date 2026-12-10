@@ -22,10 +22,10 @@ export default function RateCardPrintPage1() {
           <div className="flex items-center gap-3 font-mono text-xs font-black text-black">
             <span>{rateCardData.handle}</span>
             <a
-              href="https://portofolio-yuliagus.vercel.app/rate-card"
+              href="https://yuliagusmyunus.is-a.dev/rate-card"
               className="underline"
             >
-              portofolio-yuliagus.vercel.app/rate-card
+              yuliagusmyunus.is-a.dev/rate-card
             </a>
           </div>
         </div>

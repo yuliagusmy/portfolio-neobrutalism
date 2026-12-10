@@ -153,7 +153,7 @@ export default async function Image() {
                 }}
               >
                 <div style={{ display: "flex", fontSize: "38px", fontWeight: 900, color: "#000000" }}>
-                  3.320+
+                  3.770+
                 </div>
                 <div style={{ display: "flex", fontSize: "16px", fontWeight: 700, color: "#111827" }}>
                   Followers Lokal
@@ -173,7 +173,7 @@ export default async function Image() {
                 }}
               >
                 <div style={{ display: "flex", fontSize: "38px", fontWeight: 900, color: "#000000" }}>
-                  2.8M+
+                  3.3M+
                 </div>
                 <div style={{ display: "flex", fontSize: "16px", fontWeight: 700, color: "#000000" }}>
                   Top Viral Reels
@@ -215,7 +215,7 @@ export default async function Image() {
                 fontWeight: 800,
               }}
             >
-              <span>portofolio-yuliagus.vercel.app/rate-card</span>
+              <span>yuliagusmyunus.is-a.dev/rate-card</span>
               <span style={{ color: "#a3e635" }}>Free Mirroring TikTok</span>
             </div>
           </div>
