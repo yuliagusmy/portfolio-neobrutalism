@@ -153,7 +153,7 @@ export default async function Image() {
                 }}
               >
                 <div style={{ display: "flex", fontSize: "38px", fontWeight: 900, color: "#000000" }}>
-                  3.770+
+                  6.200+
                 </div>
                 <div style={{ display: "flex", fontSize: "16px", fontWeight: 700, color: "#111827" }}>
                   Followers Lokal
@@ -173,7 +173,7 @@ export default async function Image() {
                 }}
               >
                 <div style={{ display: "flex", fontSize: "38px", fontWeight: 900, color: "#000000" }}>
-                  3.3M+
+                  3.79M+
                 </div>
                 <div style={{ display: "flex", fontSize: "16px", fontWeight: 700, color: "#000000" }}>
                   Top Viral Reels

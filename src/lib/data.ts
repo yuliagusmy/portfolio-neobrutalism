@@ -19,7 +19,7 @@ export const personalInfo = {
   socialBattery: "1000% Social Battery",
   vibe: "Happy Virus",
   instagramHandle: "@yuliagusmyunus",
-  instagramFollowers: "3.770+",
+  instagramFollowers: "6.200+",
   typingTexts: ["Web Developer", "Creative Talent", "Social Media Designer", "Videographer", "Filmmaker", "Content Creator", "Volunteer", "Yogis", "Traveler", "Runner"],
   bio: `Hai, saya Agus, seorang Front-End Web Developer dan Content Creator asal Makassar dengan kepribadian ENFJ (1000% Social Battery) yang berfokus pada antarmuka web fungsional, konten visual berdampak, dan eksplorasi kegiatan positif lokal. Saat ini saya aktif sebagai Crew & Content Creator di Boulder House Makassar, freelance creative talent bersama YOTTA Indonesia, menggerakkan literasi di Diskusi Buku Bareng (DBB), menjelajah kota bersama Jalan Bareng Makassar, serta berkarya di Teater Remaja Makassar.`,
   friendMessage: `Saya selalu bersemangat berkenalan dengan orang baru dan sangat terbuka untuk kolaborasi proyek web, konten video kreatif, aktivitas sosial, hingga diskusi teknologi dan desain.`,
@@ -106,7 +106,7 @@ export const education = [
         title: "Content Creator & KOL Lokal Makassar (@yuliagusmyunus)",
         period: "2024 - Sekarang",
         description:
-          "Mengelola akun kreator Makassar (3.770+ followers, median 10.5K+ views/Reels, 4.79M+ views/30 hari) dengan fokus eksplorasi tempat & hidden gems Makassar, Gowa, Maros, Malino, review kuliner, event coverage, dan kolaborasi brand.",
+          "Mengelola akun kreator Makassar (6.200+ followers, median 9.3K+ views/Reels, 4.1M+ views/30 hari) dengan fokus eksplorasi tempat & hidden gems Makassar, Gowa, Maros, Malino, review kuliner, event coverage, dan kolaborasi brand.",
       },
       {
         title: "Freelance Creative Talent - YOTTA Indonesia",
@@ -262,16 +262,16 @@ export const creatorHighlights: CreatorHighlight[] = [
   {
     title: "Viral Collab Reel (Jam 4 Subuh)",
     brand: "Collab @antohud_",
-    metric: "3.3M+ Views / 197K+ Likes",
+    metric: "3.79M+ Views / 227K+ Likes",
     summary:
-      "Konten organik kolaborasi yang viral menembus 3,3 juta penayangan, 197K+ likes, 3,6K+ komentar, dan 8,4K+ shares.",
+      "Konten organik kolaborasi yang viral menembus 3,79 juta penayangan, 227K+ likes, 4K+ komentar, dan 12K+ shares.",
     url: "https://www.instagram.com/reel/Df0fTz-zcCy/",
     category: "Viral Outlier",
   },
   {
     title: "Pantai Underrated Makassar & Kaku Food",
     brand: "Kaku Food Cendrawasih",
-    metric: "150K+ IG / 141.5K TikTok",
+    metric: "158K+ IG / 141.5K TikTok",
     summary:
       "Review tempat wisata pantai lokal yang sepi dipadukan rekomendasi jajanan lokal Makassar.",
     url: "https://www.instagram.com/reel/DfKQe8vpLtb/",
@@ -289,7 +289,7 @@ export const creatorHighlights: CreatorHighlight[] = [
   {
     title: "Makassar City Light Tour Naik Odong-Odong",
     brand: "Eksplorasi Kota Makassar",
-    metric: "46.8K+ IG / 130.6K TikTok",
+    metric: "54.3K+ IG / 130.6K TikTok",
     summary:
       "Vlog hiburan malam akhir pekan yang memancing interaksi tinggi warga lokal Makassar.",
     url: "https://www.instagram.com/reel/Dd2o0nshNhS/",
@@ -758,17 +758,17 @@ export const rateCardData = {
   whatsappNumber: "6285341920479",
   pdfUrl: "/rate-card-yuliagus-2026.pdf",
   pdfFileName: "Rate-Card-Yuliagus-2026.pdf",
-  stableViewsRange: "7.100 - 23.400 views",
-  threadsFollowers: "790+",
+  stableViewsRange: "6.500 - 20.800 views",
+  threadsFollowers: "795+",
   about:
     "Kreator lokal Makassar dengan energi 1000% Social Battery yang fokus pada eksplorasi tempat & hidden gems (Makassar, Gowa, Maros, Malino), lifestyle, olahraga outdoor, komunitas, dan teknologi.",
   audienceStrength:
     "Audiens dominan anak muda & warga Makassar-Sulsel yang aktif mencari rekomendasi tempat, kuliner, wisata, dan aktivitas positif.",
   metrics: [
-    { value: "3.770+", label: "Followers Lokal Makassar", note: "ER Median 5.3%" },
-    { value: "10.5K+", label: "Median Views / Reels", note: "~280% Rasio Views" },
-    { value: "4.79M+", label: "Views IG 30 Hari", note: "3.03M+ Akun Terjangkau" },
-    { value: "3.3M+", label: "Top Viral Reels Views", note: "197K+ Likes & 1.2M+ Viral Ke-2" },
+    { value: "6.200+", label: "Followers Lokal Makassar", note: "ER Median 3.26% / Reach" },
+    { value: "9.3K+", label: "Median Views / Reels", note: "6.5K+ (30d) • 150% Rasio" },
+    { value: "4.1M+", label: "Views IG 30 Hari", note: "2.3M+ Reach • 285K+ Interaksi" },
+    { value: "3.79M+", label: "Top Viral Reels Views", note: "227K+ Likes & 1.67M+ Viral Ke-2" },
   ] as RateCardMetric[],
   pastCollaborations: [
     "Nakamura Seitai Therapy",
@@ -781,31 +781,24 @@ export const rateCardData = {
   ],
   singleServices: [
     {
-      id: "ig-story",
-      name: "IG Story",
-      detail: "3 Frame + Tag & Link",
-      price: 75000,
-      category: "single",
-    },
-    {
       id: "ig-feed",
       name: "IG Feed / Carousel",
       detail: "5-6 Slide + Copywriting",
-      price: 150000,
+      price: 175000,
       category: "single",
     },
     {
       id: "ig-reels",
       name: "IG Reels",
       detail: "30-90 dtk + Free Mirroring TikTok",
-      price: 300000,
+      price: 350000,
       category: "single",
     },
     {
       id: "ig-reels-collab",
       name: "IG Reels Collab",
       detail: "Kolaborasi akun + Free Mirroring TikTok",
-      price: 350000,
+      price: 400000,
       category: "single",
     },
     {
@@ -821,8 +814,8 @@ export const rateCardData = {
       id: "paket-hemat",
       name: "Paket Hemat",
       detail: "1 IG Reels Collab + 3 IG Story Link",
-      price: 400000,
-      normalPrice: 425000,
+      price: 475000,
+      normalPrice: 500000,
       category: "bundle",
       features: [
         "1 IG Reels (Collab)",
@@ -834,8 +827,8 @@ export const rateCardData = {
       id: "paket-lengkap",
       name: "Paket Lengkap",
       detail: "1 IG Reels Collab + 3 IG Story + Pin 30 Hari",
-      price: 475000,
-      normalPrice: 525000,
+      price: 550000,
+      normalPrice: 600000,
       category: "bundle",
       badge: "BEST SELLER",
       includesPinReels: true,
@@ -850,8 +843,8 @@ export const rateCardData = {
       id: "paket-campaign",
       name: "Paket Campaign",
       detail: "2 IG Reels Collab + 6 IG Story",
-      price: 750000,
-      normalPrice: 850000,
+      price: 850000,
+      normalPrice: 1000000,
       category: "bundle",
       features: [
         "2 IG Reels (Collab)",
